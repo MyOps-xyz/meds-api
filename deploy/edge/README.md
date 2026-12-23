@@ -98,6 +98,21 @@ docker compose -f docker-compose.yml -f deploy/edge/compose.meds-api.yml up -d
 et le certificat du nouveau domaine est obtenu automatiquement au premier appel — à condition que
 son enregistrement DNS pointe déjà vers ce serveur.
 
+**Après une modification du `Caddyfile` lui-même** (par exemple un `git pull`), utiliser
+`make restart` : il est monté comme fichier seul, et le conteneur garde l'ancienne version tant
+qu'il n'a pas redémarré. `make reload` ne la verrait pas. `conf.d/`, monté comme dossier, n'est pas
+concerné.
+
+**Si un service exige un réseau ou des certificats en plus**, écrire une superposition compose hors
+de ce dépôt et l'ajouter à la variable `COMPOSE_FILE` du `.env` :
+
+```bash
+COMPOSE_FILE=docker-compose.yml:/chemin/vers/compose.autre.yml
+```
+
+Toutes les cibles du Makefile en tiennent compte. Éviter `docker compose -f …` à la main : cette
+option ignore la variable, et Caddy serait recréé sans ce que le service attend.
+
 ---
 
 ## Cibles disponibles
@@ -108,6 +123,7 @@ son enregistrement DNS pointe déjà vers ce serveur.
 | `make up-cloudflare` | Idem derrière Cloudflare, après vérification des certificats |
 | `make validate-cloudflare` | Valide la configuration Cloudflare |
 | `make reload` | Valide puis recharge à chaud (après ajout d'un service) |
+| `make restart` | Valide puis redémarre (après modification du `Caddyfile`) |
 | `make validate` | Valide la configuration sans toucher au frontal en service |
 | `make routes` | Liste les domaines effectivement servis |
 | `make fmt` | Reformate les Caddyfile |
@@ -142,6 +158,8 @@ depuis l'ANSM.
 
 ## Ce qui est fermé par défaut
 
+- **Données personnelles au journal** → ni IP, ni en-têtes, ni paramètres d'URL, même quand une
+  réponse est interrompue.
 - **Domaine non déclaré dans `conf.d/`** → aucun certificat demandé, poignée de main TLS refusée.
   Vérifié : `curl https://inconnu.localhost/` échoue au niveau TLS.
 - **Indexation et entraînement IA** → `X-Robots-Tag` sur chaque réponse (via `indexation-refusee`),
@@ -208,7 +226,7 @@ Lorsque le trafic entre par Cloudflare, le frontal ne fait **plus d'ACME du tout
 vient de Cloudflare et vaut quinze ans.
 
 ```bash
-docker compose -f docker-compose.yml -f compose.cloudflare.yml up -d
+make up-cloudflare
 ```
 
 ### Le réglage qui prime : « Full (strict) »

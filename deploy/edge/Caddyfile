@@ -23,6 +23,22 @@
 	# installée avant les blocs de site et reste prioritaire sur le bloc
 	# `http://` ci-dessous. Vérifié le 21/08/2026 (voir 08 §6.5).
 	auto_https disable_redirects
+
+	# Journal sans donnée personnelle. Une réponse interrompue (client ou service
+	# coupé pendant un flux) fait écrire à Caddy la requête entière dans son
+	# journal d'erreurs : adresse IP, en-têtes et paramètres d'URL. Les en-têtes et
+	# les paramètres sont retirés, la route reste lisible pour le diagnostic.
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request>headers delete
+				request>remote_ip delete
+				request>client_ip delete
+				request>uri regexp \?.* ?REDACTED
+			}
+		}
+	}
 }
 
 # Redirection HTTP→HTTPS, explicite et sans signature de serveur.

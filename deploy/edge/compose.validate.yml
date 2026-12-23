@@ -1,0 +1,10 @@
+# Superposition de `make validate` et `make validate-cloudflare`, jamais de `up`.
+#
+# Le conteneur de validation garde les montages et les variables du frontal, mais
+# aucun réseau : `caddy validate` n'en a pas besoin, et une IP fixe déjà prise par
+# le frontal en service ferait échouer son démarrage.
+
+services:
+  caddy:
+    networks: !reset null
+    network_mode: none

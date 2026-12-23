@@ -32,6 +32,22 @@
 	# Ici ce bloc serait inutile : le port 80 n'est pas publié, et Cloudflare
 	# redirige à sa périphérie.
 	auto_https disable_redirects
+
+	# Journal sans donnée personnelle. Une réponse interrompue (client ou service
+	# coupé pendant un flux) fait écrire à Caddy la requête entière dans son
+	# journal d'erreurs : adresse IP, en-têtes et paramètres d'URL. Les en-têtes et
+	# les paramètres sont retirés, la route reste lisible pour le diagnostic.
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request>headers delete
+				request>remote_ip delete
+				request>client_ip delete
+				request>uri regexp \?.* ?REDACTED
+			}
+		}
+	}
 }
 
 # ─── Fragments réutilisables ──────────────────────────────────────────────

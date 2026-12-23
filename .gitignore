@@ -25,6 +25,11 @@ coverage.html
 .env
 .env.local
 
+# Frontal mutualisé : sites des autres services du serveur, déposés sur place
+/deploy/edge/conf.d/*.caddy
+/deploy/edge/conf.d/*.caddy.new
+!/deploy/edge/conf.d/meds-api.caddy
+
 # Outillage local
 /tools/bin/
 
