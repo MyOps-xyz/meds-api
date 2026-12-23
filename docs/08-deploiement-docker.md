@@ -5,7 +5,7 @@
 `docker compose --profile caddy up -d` sur une machine vierge doit produire une API fonctionnelle
 en HTTPS, avec un certificat valide, sans étape manuelle de génération de certificat.
 
-Versions retenues (dernières stables au 14/08/2026) : **Go 1.26.6**, **Caddy 2.11.4**,
+Versions retenues (dernières stables au 14/08/2026, Go mis à jour le 23/12/2026) : **Go 1.26.12**, **Caddy 2.11.4**,
 **Traefik 3.7.10**, Docker Engine ≥ 25.
 
 **Vérifié le 15/08/2026**, les deux profils bout en bout sur Docker 29.4 : image de **20,1 Mo**
@@ -25,7 +25,7 @@ parité promise par l'[ADR 0005](adr/0005-caddy-et-traefik-en-profils.md).
 # syntax=docker/dockerfile:1.7
 
 # ─── Étape de construction ───────────────────────────────────────────────
-FROM golang:1.26.6-alpine AS build
+FROM golang:1.26.12-alpine AS build
 
 WORKDIR /src
 
@@ -637,10 +637,10 @@ image: caddy:2.11.4-alpine@sha256:…
 
 | Composant | Version | Vérifiée le |
 |---|---|---|
-| Go | 1.26.6 | 14/08/2026 |
+| Go | 1.26.12 | 23/12/2026 |
 | Caddy | 2.11.4 | 14/08/2026 |
 | Traefik | 3.7.10 | 14/08/2026 |
 | distroless/static-debian12 | `nonroot` | 14/08/2026 |
 
-À revérifier à chaque montée de version ; `golang:1.26.6-alpine` et l'image distroless doivent
+À revérifier à chaque montée de version ; `golang:1.26.12-alpine` et l'image distroless doivent
 être remises à jour au moins trimestriellement même sans changement fonctionnel.
