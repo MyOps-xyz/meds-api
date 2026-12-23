@@ -5,7 +5,7 @@
 # constructeur, jamais sous émulation QEMU. C'est Go qui croise vers la cible
 # via GOARCH — dix fois plus rapide qu'un build arm64 émulé, et sans QEMU à
 # installer sur le runner.
-FROM --platform=$BUILDPLATFORM golang:1.26.6-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.26.12-alpine AS build
 
 # TARGETOS/TARGETARCH sont fournis automatiquement par BuildKit, mais dans la
 # portée globale : sans ce `ARG`, ils s'évaluent à vide dans l'étape et

@@ -36,7 +36,7 @@ géré, test manquant — une pull request directe est la bienvenue, sans issue 
 
 ## Environnement de développement
 
-Prérequis : **Go 1.26.6** (version exacte de [`go.mod`](go.mod)), `make`, et Docker 27+ pour les
+Prérequis : **Go 1.26.12** (version exacte de [`go.mod`](go.mod)), `make`, et Docker 27+ pour les
 cibles de conteneurisation et les campagnes de charge.
 
 ```bash

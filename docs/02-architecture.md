@@ -19,7 +19,7 @@ change. Le chemin de lecture n'a ni mutex, ni allocation de fond, ni entrée/sor
                         └────────────────┬─────────────────┘
                                          │ HTTP interne (réseau Docker)
                         ┌────────────────▼─────────────────┐
-                        │        meds-api  (Go 1.26.6)     │
+                        │        meds-api  (Go 1.26.12)    │
                         │                                  │
                         │  ┌────────────────────────────┐  │
                         │  │ Middlewares                │  │

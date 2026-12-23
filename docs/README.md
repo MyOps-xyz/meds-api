@@ -64,7 +64,7 @@ maintient le jeu de données à jour automatiquement, et répond en moins d'une 
 Il tient intégralement en RAM. Aucune base de données n'est nécessaire — ni SQLite, ni autre.
 L'API charge un index immuable au démarrage et le remplace atomiquement à chaque mise à jour.
 
-**La pile.** Go 1.26.6, zéro dépendance de routage, image Docker distroless < 25 Mo,
+**La pile.** Go 1.26.12, zéro dépendance de routage, image Docker distroless < 25 Mo,
 Caddy 2.11.4 ou Traefik 3.7.10 en frontal avec TLS automatique.
 
 ### Budgets à tenir
