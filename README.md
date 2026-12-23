@@ -5,7 +5,7 @@
 
 [![CI](https://github.com/MyOps-xyz/meds-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MyOps-xyz/meds-api/actions/workflows/ci.yml)
 [![Release](https://github.com/MyOps-xyz/meds-api/actions/workflows/release.yml/badge.svg)](https://github.com/MyOps-xyz/meds-api/actions/workflows/release.yml)
-[![Go](https://img.shields.io/badge/Go-1.26.6-00ADD8?logo=go&logoColor=white)](go.mod)
+[![Go](https://img.shields.io/badge/Go-1.26.12-00ADD8?logo=go&logoColor=white)](go.mod)
 [![Couverture](https://img.shields.io/badge/couverture-%E2%89%A5%2080%25-brightgreen)](.github/scripts/check-coverage.sh)
 [![Image](https://img.shields.io/badge/image-distroless%20%3C%2025%20Mio-2496ED?logo=docker&logoColor=white)](Dockerfile)
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1-6BA539?logo=openapiinitiative&logoColor=white)](api/openapi.yaml)
@@ -68,7 +68,7 @@ répond `503` pendant ce temps, puis `200`. Le service ne ment jamais sur son é
 
 ### Depuis les sources
 
-Prérequis : **Go 1.26.6**, `golangci-lint` (via `make tools`), Docker 27+ pour les cibles de
+Prérequis : **Go 1.26.12**, `golangci-lint` (via `make tools`), Docker 27+ pour les cibles de
 conteneurisation.
 
 ```bash
